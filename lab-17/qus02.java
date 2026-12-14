@@ -1,6 +1,6 @@
 import java.util.*;
 
-public class qus2 {
+public class qus02 {
     static class Node {
         int value;
         Node next, prev;

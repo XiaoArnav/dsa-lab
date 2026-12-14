@@ -1,6 +1,6 @@
 import java.util.*;
 
-public class qus5 {
+public class qus03 {
     static class Node {
         int value;
         Node next, prev;
@@ -8,9 +8,10 @@ public class qus5 {
 
     static Node head, tail;
 
-    static void aL(int value) {
+    static void addLast(int value) {
         Node nN = new Node();
         nN.value = value;
+
         if (head == null) {
             head = nN;
             tail = nN;
@@ -21,26 +22,34 @@ public class qus5 {
         }
     }
 
-    static void reverse() {
+    static void insertAfter(int pos, int value) {
         Node curr = head;
-        Node temp = null;
-        while (curr != null) {
-            temp = curr.prev;
-            curr.prev = curr.next;
-            curr.next = temp;
-            curr = curr.prev;
+        for (int i = 0; i < pos && curr != null; i++) {
+            curr = curr.next;
         }
-        if (temp != null) {
-            tail = head;
-            head = temp.prev;
+        if (curr == null) {
+            return;
         }
+
+        Node nN = new Node();
+        nN.value = value;
+        nN.prev = curr;
+        nN.next = curr.next;
+
+        if (curr.next != null) {
+            curr.next.prev = nN;
+        } else {
+            tail = nN;
+        }
+        curr.next = nN;
     }
 
     public static void main(String[] args) {
-        for (int i = 1; i <= 5; i++) {
-            aL(i);
-        }
-        reverse();
+        addLast(10);
+        addLast(20);
+        addLast(40);
+        addLast(50);
+        insertAfter(1, 30);
 
         for (Node curr = head; curr != null; curr = curr.next) {
             System.out.print(curr.value + " ");
